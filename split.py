@@ -5,7 +5,11 @@ src = Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
 html = src.read_bytes().decode("utf-8-sig")
 
 style = re.search(r"<style>(.*?)</style>", html, re.S)
-script = re.search(r"<script>((?:(?!</script>).)*?const CONFIG\b.*?)</script>", html, re.S)
+script = re.search(
+    r"<script>((?:(?!</script>).)*?\bconst (?:CONFIG|DATA)\b.*?)</script>",
+    html,
+    re.S,
+)
 if not style or not script:
     sys.exit("Could not find the <style> block or main <script>. Nothing was changed.")
 
